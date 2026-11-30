@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { COIN } from './lib/coin'
+import { ConnectButton } from './wallet/ConnectButton'
+import { CoinLogo, Dashboard } from './Dashboard'
 
 function useNow() {
   const [now, setNow] = useState(() => Date.now())
@@ -78,7 +80,7 @@ export function App() {
   ]
 
   return (
-    <div className="relative min-h-screen text-text flex flex-col items-center justify-center p-6 sm:p-10">
+    <div className="relative min-h-screen text-text px-6 py-8 sm:px-10 sm:py-10">
       <style>{bgStyles}</style>
       <div className="animated-bg" aria-hidden="true">
         <div className="blob blob-a" />
@@ -86,39 +88,55 @@ export function App() {
         <div className="sheen" />
       </div>
 
-      <div className="card relative z-10 w-full max-w-2xl p-8 sm:p-12 text-center">
-        <div className="eyebrow">The fold countdown</div>
-        <h1 className="mt-2 text-4xl font-bold">{COIN.name} <span className="text-accent">${COIN.symbol}</span></h1>
-
-        {!hasFreeze && (
-          <p className="mt-8 text-muted">The fold's bell time isn't set yet. The countdown starts once it is.</p>
-        )}
-
-        {over && (
-          <p className="mt-8 text-2xl font-bold text-accent">The fold is closed. The app is frozen.</p>
-        )}
-
-        {hasFreeze && !over && (
-          <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-            {units.map(([label, v]) => (
-              <div key={label} className="tile p-4">
-                <div className="num text-4xl font-bold">{pad(v)}</div>
-                <div className="label mt-1">{label}</div>
+      <div className="relative z-10 mx-auto w-full max-w-3xl flex flex-col gap-6">
+        <header className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <CoinLogo size={40} />
+            <div className="min-w-0">
+              <div className="font-display text-lg font-bold leading-tight truncate">
+                {COIN.name} <span className="text-accent">${COIN.symbol}</span>
               </div>
-            ))}
+              <div className="label">The fold</div>
+            </div>
           </div>
-        )}
+          <ConnectButton />
+        </header>
 
-        {hasFreeze && (
-          <p className="mt-6 text-sm text-muted num">
-            Freezes {new Date(COIN.freezeAt * 1000).toUTCString()}
-          </p>
-        )}
+        <section className="card p-8 sm:p-12 text-center">
+          <div className="eyebrow">The fold countdown</div>
 
-        <div className="mt-8 flex items-center justify-center gap-2 text-sm text-muted">
+          {!hasFreeze && (
+            <p className="mt-8 text-muted">The fold's bell time isn't set yet. The countdown starts once it is.</p>
+          )}
+
+          {over && (
+            <p className="mt-8 text-2xl font-bold text-accent">The fold is closed. The app is frozen.</p>
+          )}
+
+          {hasFreeze && !over && (
+            <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {units.map(([label, v]) => (
+                <div key={label} className="tile p-4">
+                  <div className="num text-4xl font-bold">{pad(v)}</div>
+                  <div className="label mt-1">{label}</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {hasFreeze && (
+            <p className="mt-6 text-sm text-muted num">
+              Freezes {new Date(COIN.freezeAt * 1000).toUTCString()}
+            </p>
+          )}
+        </section>
+
+        <Dashboard />
+
+        <footer className="flex items-center justify-center gap-2 text-sm text-muted pb-2">
           <span>Built on</span>
           <img src="/apefold/wordmark.png" alt="apefold" className="h-4" />
-        </div>
+        </footer>
       </div>
     </div>
   )
